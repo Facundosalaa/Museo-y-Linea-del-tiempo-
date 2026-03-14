@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Museo Virtual — Ciencia y Tecnología</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0F0E0B;
+  --bg2:       #171612;
+  --bg3:       #1E1C17;
+  --gold:      #C9A84C;
+  --gold-lt:   #E8C97A;
+  --text:      #EDE8DC;
+  --text2:     #A09A8A;
+  --text3:     #6A6458;
+  --border:    rgba(201,168,76,0.18);
+
+  --amber:     #C9A84C;
+  --teal:      #2A9D8F;
+  --blue:      #3A7DB5;
+  --purple:    #7B6FBB;
+  --coral:     #C85A3A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── ENTRADA ── */
+.entrada {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.entrada::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
+  pointer-events: none;
+}
+.entrada-ornament {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  margin: 0 auto 32px;
+}
+.entrada-label {
+  font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 20px;
+}
+.entrada h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 7vw, 68px);
+  font-weight: 400; line-height: 1.1;
+  color: var(--text); margin-bottom: 8px;
+}
+.entrada h1 em { font-style: italic; color: var(--gold-lt); }
+.entrada-sub {
+  font-size: 15px; color: var(--text2);
+  max-width: 520px; line-height: 1.7;
+  margin: 16px auto 40px;
+}
+.entrada-meta {
+  font-size: 12px; color: var(--text3);
+  border-top: 1px solid var(--border);
+  padding-top: 20px; margin-top: 8px;
+  line-height: 2; max-width: 480px;
+}
+.entrada-meta strong { color: var(--text2); }
+
+.nav-salas {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center; margin-bottom: 40px;
+}
+.nav-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500;
+  padding: 8px 18px; border-radius: 2px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--text2);
+  cursor: pointer; letter-spacing: 0.06em;
+  transition: all 0.2s; text-decoration: none;
+  display: inline-block;
+}
+.nav-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── SALAS ── */
+.sala {
+  min-height: 100vh;
+  padding: 80px 24px;
+  position: relative;
+}
+.sala::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+}
+
+.sala-antigua::before  { background: linear-gradient(to right, transparent, var(--amber), transparent); }
+.sala-media::before    { background: linear-gradient(to right, transparent, var(--teal), transparent); }
+.sala-moderna::before  { background: linear-gradient(to right, transparent, var(--blue), transparent); }
+.sala-industrial::before { background: linear-gradient(to right, transparent, var(--purple), transparent); }
+.sala-digital::before  { background: linear-gradient(to right, transparent, var(--coral), transparent); }
+
+.sala-inner { max-width: 960px; margin: 0 auto; }
+
+.sala-header { margin-bottom: 56px; }
+.sala-num {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  font-weight: 500; margin-bottom: 12px;
+}
+.sala-antigua  .sala-num { color: var(--amber); }
+.sala-media    .sala-num { color: var(--teal); }
+.sala-moderna  .sala-num { color: var(--blue); }
+.sala-industrial .sala-num { color: var(--purple); }
+.sala-digital  .sala-num { color: var(--coral); }
+
+.sala-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 400; line-height: 1.15;
+  color: var(--text); margin-bottom: 12px;
+}
+.sala-header .sala-period {
+  font-size: 13px; color: var(--text3);
+  letter-spacing: 0.08em;
+}
+.sala-header .sala-intro {
+  font-size: 15px; color: var(--text2);
+  line-height: 1.75; max-width: 680px;
+  margin-top: 16px;
+  border-left: 2px solid var(--border);
+  padding-left: 16px;
+}
+
+/* ── PANELES ── */
+.paneles { display: grid; gap: 2px; }
+.paneles-2 { grid-template-columns: 1fr 1fr; }
+.paneles-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+@media (max-width: 700px) {
+  .paneles-2, .paneles-3 { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--bg2);
+  padding: 28px 28px 24px;
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+  transition: border-color 0.2s;
+}
+.panel:hover { border-color: var(--border); }
+
+.panel-year {
+  font-size: 11px; letter-spacing: 0.18em;
+  font-weight: 500; margin-bottom: 10px;
+}
+.sala-antigua  .panel-year { color: var(--amber); }
+.sala-media    .panel-year { color: var(--teal); }
+.sala-moderna  .panel-year { color: var(--blue); }
+.sala-industrial .panel-year { color: var(--purple); }
+.sala-digital  .panel-year { color: var(--coral); }
+
+.panel h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600;
+  color: var(--text); line-height: 1.2;
+  margin-bottom: 14px;
+}
+.panel-body {
+  font-size: 13px; color: var(--text2);
+  line-height: 1.8;
+}
+.panel-body p { margin-bottom: 10px; }
+.panel-body p:last-child { margin-bottom: 0; }
+.panel-cite {
+  font-size: 11px; color: var(--text3);
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-style: italic;
+}
+
+/* Panel destacado (ancho completo) */
+.panel-featured {
+  grid-column: 1 / -1;
+  background: var(--bg3);
+  display: grid; gap: 0;
+}
+.panel-featured.split { grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) {
+  .panel-featured.split { grid-template-columns: 1fr; }
+}
+.panel-featured-visual {
+  padding: 32px 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.04);
+}
+.panel-featured-visual svg { width: 100%; max-width: 260px; }
+.panel-featured-content { padding: 32px 28px; }
+
+/* Separador entre salas */
+.sala-sep {
+  text-align: center; padding: 20px;
+  color: var(--text3); font-size: 12px;
+  letter-spacing: 0.15em;
+}
+.sala-sep::before, .sala-sep::after {
+  content: '——————';
+  margin: 0 12px;
+  opacity: 0.3;
+}
+
+/* ── FIGURAS DECORATIVAS SVG ── */
+.fig { opacity: 0.9; }
+
+/* ── PIE ── */
+.pie {
+  text-align: center; padding: 48px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+.pie h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--gold-lt);
+  margin-bottom: 16px; font-weight: 400;
+}
+.pie p {
+  font-size: 12px; color: var(--text3);
+  line-height: 2.2; max-width: 600px; margin: 0 auto;
+}
+.pie em { color: var(--text2); font-style: italic; }
+
+/* Botón volver arriba */
+.back-top {
+  display: inline-block; margin-top: 24px;
+  font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--gold);
+  text-decoration: none; border: 1px solid var(--border);
+  padding: 8px 20px; border-radius: 2px;
+  transition: all 0.2s;
+}
+.back-top:hover { background: rgba(201,168,76,0.08); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     ENTRADA AL MUSEO
+══════════════════════════════════════ -->
+<section class="entrada" id="inicio">
+  <div class="entrada-ornament"></div>
+  <div class="entrada-label">Museo Virtual · Eje Temático N°1</div>
+  <h1>Ciencia &amp; <em>Tecnología</em><br>en la Historia</h1>
+  <p class="entrada-sub">Un recorrido por los grandes hitos que transformaron el conocimiento humano, desde la Antigüedad hasta la era de la inteligencia artificial.</p>
+
+  <nav class="nav-salas">
+    <a class="nav-btn" href="#sala-antigua">Sala I · Antigüedad</a>
+    <a class="nav-btn" href="#sala-media">Sala II · Edad Media</a>
+    <a class="nav-btn" href="#sala-moderna">Sala III · Era Moderna</a>
+    <a class="nav-btn" href="#sala-industrial">Sala IV · Rev. Industrial</a>
+    <a class="nav-btn" href="#sala-digital">Sala V · Era Digital</a>
+  </nav>
+
+  <div class="entrada-meta">
+    <strong>Cátedra:</strong> Tecnología, Ciencia y Responsabilidad Social<br>
+    <strong>Carrera:</strong> Ingeniería en Sistemas de Información · Cuarto año<br>
+    <strong>Profesora:</strong> Lic. Vanesa Romero · <strong>Año:</strong> 2025<br>
+    <strong>Universidad de la Cuenca del Plata</strong>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SALA I — ANTIGÜEDAD
+══════════════════════════════════════ -->
+<section class="sala sala-antigua" id="sala-antigua">
+  <div class="sala-inner">
+    <div class="sala-header">
+      <div class="sala-num">Sala I</div>
+      <h2>La Antigüedad<br>y los orígenes del saber</h2>
+      <div class="sala-period">~3500 a.C. — 500 a.C.</div>
+      <p class="sala-intro">Los primeros avances tecnológicos de la humanidad surgieron de la necesidad de resolver problemas concretos: mover objetos, registrar información, comprender el cosmos. Estos hitos sentaron las bases del pensamiento científico y técnico que guiaría el desarrollo de todas las civilizaciones posteriores.</p>
+    </div>
+
+    <div class="paneles paneles-2">
+
+      <!-- Panel destacado: La Rueda -->
+      <div class="panel panel-featured split" style="grid-column:1/-1">
+        <div class="panel-featured-visual">
+          <svg viewBox="0 0 200 200" class="fig" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="100" cy="100" r="14" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.9"/>
+            <circle cx="100" cy="100" r="6" fill="#C9A84C" opacity="0.8"/>
+            <line x1="100" y1="20" x2="100" y2="86" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+            <line x1="100" y1="114" x2="100" y2="180" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+            <line x1="20" y1="100" x2="86" y2="100" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+            <line x1="114" y1="100" x2="180" y2="100" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+            <line x1="43" y1="43" x2="90" y2="90" stroke="#C9A84C" stroke-width="1" opacity="0.4"/>
+            <line x1="110" y1="110" x2="157" y2="157" stroke="#C9A84C" stroke-width="1" opacity="0.4"/>
+            <line x1="157" y1="43" x2="110" y2="90" stroke="#C9A84C" stroke-width="1" opacity="0.4"/>
+            <line x1="90" y1="110" x2="43" y2="157" stroke="#C9A84C" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="panel-featured-content">
+          <div class="panel-year">~3500 a.C.</div>
+          <h3>La invención de la rueda</h3>
+          <div class="panel-body">
+            <p>Desarrollada en Mesopotamia, la rueda es considerada uno de los inventos más revolucionarios de la historia humana. Su aparición no fue un hecho aislado sino el resultado de una larga evolución tecnológica: primero se utilizaron troncos rodantes para desplazar objetos pesados, luego trineos, hasta llegar a la rueda sobre eje.</p>
+            <p>Su impacto fue inmediato y duradero: transformó el transporte de personas y mercancías, permitió el desarrollo de la alfarería con torno, y sentó las bases de los mecanismos de transmisión de movimiento que serían fundamentales siglos después en la ingeniería mecánica.</p>
+            <p>Según Sobrevila (2001), este tipo de innovación tecnológica ilustra claramente cómo la humanidad ha transformado el conocimiento empírico en soluciones concretas orientadas a satisfacer necesidades cotidianas, definiendo así la esencia misma de la actividad ingenieril.</p>
+          </div>
+          <div class="panel-cite">Sobrevila, M. A. (2001). Ingeniería General. Editorial Alsina.</div>
+        </div>
+      </div>
+
+      <!-- Panel: Escritura -->
+      <div class="panel">
+        <div class="panel-year">~3000 a.C.</div>
+        <h3>La escritura cuneiforme y los jeroglíficos</h3>
+        <div class="panel-body">
+          <p>Los sumerios en Mesopotamia y los egipcios en el Nilo desarrollaron independientemente sistemas de escritura que revolucionaron la transmisión del conocimiento. La escritura cuneiforme, grabada en tablillas de arcilla, permitió registrar transacciones comerciales, leyes y observaciones astronómicas.</p>
+          <p>Esta tecnología comunicacional fue fundamental para la acumulación y transmisión del saber científico entre generaciones. Por primera vez, el conocimiento podía preservarse más allá de la memoria individual, permitiendo que cada generación construyera sobre los logros de la anterior.</p>
+          <p>Ferrari (2004) señala que la capacidad de registrar y transmitir conocimiento es uno de los factores esenciales del desarrollo socioeconómico, ya que permite la acumulación progresiva de saberes que impulsa la innovación.</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+      <!-- Panel: Filosofía griega + Alejandría -->
+      <div class="panel">
+        <div class="panel-year">~600 a.C. — ~300 a.C.</div>
+        <h3>Filosofía griega y Biblioteca de Alejandría</h3>
+        <div class="panel-body">
+          <p>Los filósofos presocráticos como Tales de Mileto, Pitágoras y Heráclito dieron un paso fundamental: comenzaron a explicar los fenómenos naturales mediante la razón y la observación, separando el conocimiento de la explicación mítica. Este giro intelectual es considerado el nacimiento del pensamiento científico occidental.</p>
+          <p>La Biblioteca de Alejandría, fundada hacia el 300 a.C., fue el primer gran centro de investigación de la humanidad. Allí Euclides sistematizó la geometría en los Elementos, obra que siguió siendo referencia matemática durante más de dos milenios, y Arquímedes desarrolló los principios de la mecánica y la hidrostática, demostrando cómo el conocimiento científico se traduce en soluciones prácticas (Sobrevila, 2001).</p>
+        </div>
+        <div class="panel-cite">Sobrevila, M. A. (2001). Ingeniería General. Editorial Alsina.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sala-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════
+     SALA II — EDAD MEDIA
+══════════════════════════════════════ -->
+<section class="sala sala-media" id="sala-media">
+  <div class="sala-inner">
+    <div class="sala-header">
+      <div class="sala-num">Sala II</div>
+      <h2>La Edad Media<br>y la preservación del saber</h2>
+      <div class="sala-period">105 d.C. — 1440</div>
+      <p class="sala-intro">Lejos de ser una época de oscurantismo, la Edad Media fue un período de crucial preservación y enriquecimiento del conocimiento. El mundo islámico mantuvo viva la llama científica mientras Europa se reorganizaba, y la invención de la imprenta al final del período transformaría para siempre la difusión del saber.</p>
+    </div>
+
+    <div class="paneles paneles-3">
+
+      <!-- Panel: Papel -->
+      <div class="panel">
+        <div class="panel-year">~105 d.C.</div>
+        <h3>El papel y la tecnología de la escritura</h3>
+        <div class="panel-body">
+          <p>Cai Lun, funcionario de la corte imperial china durante la dinastía Han, perfeccionó en el año 105 d.C. el proceso de fabricación del papel a partir de fibras vegetales. Esta innovación tecnológica resultó mucho más económica y liviana que los materiales de escritura anteriores —papiro, pergamino, tablillas de arcilla— facilitando enormemente la producción y distribución de textos.</p>
+          <p>El papel tardó siglos en llegar a Europa —vía el mundo árabe alrededor del siglo X— pero cuando lo hizo, combinado con la tinta y la pluma, se convirtió en el soporte material que haría posible la revolución de la imprenta. Ferrari (2004) lo identifica como un antecedente directo de la revolución informacional moderna.</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+      <!-- Panel: Casa de la Sabiduría -->
+      <div class="panel">
+        <div class="panel-year">~830 d.C.</div>
+        <h3>La Casa de la Sabiduría de Bagdad</h3>
+        <div class="panel-body">
+          <p>Bajo el califato abasí, Bagdad se convirtió en el centro intelectual del mundo. La Casa de la Sabiduría (Bayt al-Hikmah) fue una institución dedicada a la traducción y el desarrollo del conocimiento, donde se vertieron al árabe los textos griegos, persas e indios.</p>
+          <p>Fue allí donde el matemático Al-Juarismi desarrolló el álgebra —cuyo nombre proviene del árabe al-jabr— y el concepto de algoritmo, cuyo nombre deriva del propio Al-Juarismi latinizado. Estas contribuciones resultarían fundamentales siglos después para el desarrollo de la computación y la ingeniería en sistemas.</p>
+          <p>Este período demuestra, como señala Ferrari (2004), que el progreso tecnológico es un proceso global y acumulativo que trasciende fronteras culturales.</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+      <!-- Panel: Imprenta -->
+      <div class="panel">
+        <div class="panel-year">1440</div>
+        <h3>La imprenta de tipos móviles — Gutenberg</h3>
+        <div class="panel-body">
+          <p>Johannes Gutenberg perfeccionó en Maguncia (Alemania) un sistema de impresión con tipos móviles de metal que permitió por primera vez la reproducción masiva de textos a bajo costo. La Biblia de Gutenberg, impresa alrededor de 1455, fue el primer libro producido de esta manera en Europa.</p>
+          <p>El impacto fue revolucionario: en pocas décadas, el número de libros en Europa pasó de miles a millones. El conocimiento científico, hasta entonces reservado a monasterios y universidades de élite, comenzó a circular ampliamente. Este proceso democratizó el saber y creó las condiciones para la Revolución Científica del siglo XVI.</p>
+          <p>Para Ferrari (2004), la imprenta es un ejemplo paradigmático de cómo una innovación tecnológica puede transformar radicalmente la organización social y el desarrollo económico de una época.</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sala-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════
+     SALA III — ERA MODERNA
+══════════════════════════════════════ -->
+<section class="sala sala-moderna" id="sala-moderna">
+  <div class="sala-inner">
+    <div class="sala-header">
+      <div class="sala-num">Sala III</div>
+      <h2>La Era Moderna<br>y la Revolución Científica</h2>
+      <div class="sala-period">1543 — 1700</div>
+      <p class="sala-intro">Los siglos XVI y XVII presenciaron una de las transformaciones más profundas en la historia del pensamiento humano. La Revolución Científica estableció el método experimental como base del conocimiento y sentó los cimientos matemáticos sobre los que se construiría toda la tecnología moderna.</p>
+    </div>
+
+    <div class="paneles paneles-2">
+
+      <!-- Panel: Copérnico -->
+      <div class="panel">
+        <div class="panel-year">1543</div>
+        <h3>Copérnico y el modelo heliocéntrico</h3>
+        <div class="panel-body">
+          <p>En 1543, Nicolás Copérnico publicó De revolutionibus orbium coelestium, proponiendo que la Tierra y los planetas giran alrededor del Sol. Esta afirmación desafiaba más de quince siglos de modelo ptolemaico geocéntrico y la autoridad de la Iglesia Católica.</p>
+          <p>El modelo copernicano no era solo un cambio astronómico: era una revolución epistemológica. Demostraba que la observación cuidadosa y el razonamiento matemático podían superar las creencias establecidas, incluso las más arraigadas culturalmente. Este principio —la primacía de la evidencia empírica sobre la autoridad— es el fundamento del método científico moderno.</p>
+          <p>Sobrevila (2001) señala que este tipo de ruptura conceptual es esencial para el progreso técnico, ya que la innovación real requiere cuestionar los supuestos vigentes.</p>
+        </div>
+        <div class="panel-cite">Sobrevila, M. A. (2001). Ingeniería General. Editorial Alsina.</div>
+      </div>
+
+      <!-- Panel: Galileo -->
+      <div class="panel">
+        <div class="panel-year">1609</div>
+        <h3>Galileo y el nacimiento de la física experimental</h3>
+        <div class="panel-body">
+          <p>Galileo Galilei combinó la observación telescópica con el razonamiento matemático de una manera sin precedentes. Con su telescopio mejorado observó las lunas de Júpiter, las fases de Venus y los cráteres de la Luna, aportando pruebas directas del modelo copernicano.</p>
+          <p>Pero su contribución más duradera fue metodológica: Galileo estableció que la naturaleza está escrita en lenguaje matemático y que el experimento controlado es la forma válida de conocerla. Sus estudios sobre el movimiento de los cuerpos fundaron la mecánica clásica, disciplina que siglos después haría posible la ingeniería mecánica y aeronáutica.</p>
+          <p>Sus descubrimientos ilustran perfectamente la relación entre ciencia y tecnología que Ferrari (2004) destaca: los avances instrumentales —el telescopio— habilitan descubrimientos científicos que a su vez generan nuevas aplicaciones técnicas.</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+      <!-- Panel destacado: Newton -->
+      <div class="panel panel-featured split" style="grid-column:1/-1">
+        <div class="panel-featured-visual">
+          <svg viewBox="0 0 200 220" class="fig" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="110" rx="85" ry="50" fill="none" stroke="#3A7DB5" stroke-width="0.8" opacity="0.35"/>
+            <ellipse cx="100" cy="110" rx="60" ry="35" fill="none" stroke="#3A7DB5" stroke-width="0.8" opacity="0.45"/>
+            <ellipse cx="100" cy="110" rx="35" ry="20" fill="none" stroke="#3A7DB5" stroke-width="0.8" opacity="0.55"/>
+            <circle cx="100" cy="110" r="10" fill="#3A7DB5" opacity="0.7"/>
+            <circle cx="100" cy="110" r="16" fill="none" stroke="#3A7DB5" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="135" cy="110" r="4" fill="#3A7DB5" opacity="0.9"/>
+            <circle cx="160" cy="110" r="5" fill="#3A7DB5" opacity="0.7"/>
+            <circle cx="185" cy="110" r="3" fill="#3A7DB5" opacity="0.5"/>
+            <line x1="135" y1="110" x2="115" y2="110" stroke="#3A7DB5" stroke-width="1" opacity="0.6" marker-end="none"/>
+            <line x1="160" y1="110" x2="120" y2="110" stroke="#3A7DB5" stroke-width="1" opacity="0.5"/>
+            <text x="100" y="185" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#3A7DB5" opacity="0.8">F = G · m₁m₂ / r²</text>
+            <line x1="40" y1="175" x2="160" y2="175" stroke="#3A7DB5" stroke-width="0.5" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="panel-featured-content">
+          <div class="panel-year">1687</div>
+          <h3>Newton y los Principia Mathematica</h3>
+          <div class="panel-body">
+            <p>En 1687, Isaac Newton publicó Philosophiæ Naturalis Principia Mathematica, una obra que unificó en un único sistema matemático la mecánica terrestre y la astronomía celeste. Sus tres leyes del movimiento y la ley de gravitación universal explicaron desde la caída de una manzana hasta el movimiento de los planetas.</p>
+            <p>La importancia de los Principia trasciende sus contenidos concretos: Newton demostró que la naturaleza obedece leyes matemáticas precisas y universales, y que esas leyes pueden descubrirse mediante la combinación de observación, experimento y razonamiento matemático. Este es el modelo de ciencia que guiaría el desarrollo tecnológico de los siglos siguientes.</p>
+            <p>Como señala Sobrevila (2001), la ingeniería moderna es impensable sin la mecánica newtoniana: el diseño de puentes, motores, vehículos y estructuras se basa directamente en las leyes establecidas por Newton hace más de tres siglos. Ferrari (2004) agrega que este tipo de avance científico fundamental es el que más profundamente impulsa el desarrollo socioeconómico a largo plazo.</p>
+          </div>
+          <div class="panel-cite">Sobrevila (2001); Ferrari (2004).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sala-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════
+     SALA IV — REVOLUCIÓN INDUSTRIAL
+══════════════════════════════════════ -->
+<section class="sala sala-industrial" id="sala-industrial">
+  <div class="sala-inner">
+    <div class="sala-header">
+      <div class="sala-num">Sala IV</div>
+      <h2>La Revolución Industrial<br>y el triunfo de la ingeniería</h2>
+      <div class="sala-period">1769 — 1910</div>
+      <p class="sala-intro">La Revolución Industrial fue el momento en que la ciencia y la tecnología se fusionaron definitivamente para transformar la economía y la sociedad a una escala sin precedentes. Por primera vez en la historia, la producción de bienes dejó de depender exclusivamente del trabajo humano y animal, inaugurando una nueva era de aceleración tecnológica.</p>
+    </div>
+
+    <div class="paneles paneles-2">
+
+      <!-- Panel destacado: Máquina de vapor -->
+      <div class="panel panel-featured split" style="grid-column:1/-1">
+        <div class="panel-featured-visual">
+          <svg viewBox="0 0 200 220" class="fig" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="80" width="140" height="80" rx="8" fill="none" stroke="#7B6FBB" stroke-width="1.5" opacity="0.7"/>
+            <rect x="30" y="80" width="140" height="80" rx="8" fill="#7B6FBB" opacity="0.08"/>
+            <rect x="130" y="105" width="50" height="30" rx="3" fill="none" stroke="#7B6FBB" stroke-width="1" opacity="0.5"/>
+            <rect x="148" y="112" width="14" height="16" fill="#7B6FBB" opacity="0.5"/>
+            <line x1="162" y1="120" x2="180" y2="100" stroke="#7B6FBB" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="183" cy="97" r="8" fill="none" stroke="#7B6FBB" stroke-width="1.2" opacity="0.6"/>
+            <rect x="60" y="40" width="20" height="42" rx="3" fill="none" stroke="#7B6FBB" stroke-width="1" opacity="0.5"/>
+            <path d="M65 36 Q70 28 68 20 Q66 12 72 8" fill="none" stroke="#7B6FBB" stroke-width="1" opacity="0.4" stroke-linecap="round"/>
+            <path d="M72 34 Q78 26 76 18 Q74 10 80 6" fill="none" stroke="#7B6FBB" stroke-width="1" opacity="0.3" stroke-linecap="round"/>
+            <circle cx="172" cy="97" r="22" fill="none" stroke="#7B6FBB" stroke-width="1" opacity="0.4"/>
+            <line x1="172" y1="75" x2="172" y2="119" stroke="#7B6FBB" stroke-width="0.8" opacity="0.3"/>
+            <line x1="150" y1="97" x2="194" y2="97" stroke="#7B6FBB" stroke-width="0.8" opacity="0.3"/>
+            <path d="M55 162 Q65 145 60 155 Q70 135 75 152 Q80 138 85 158 Q90 142 95 162Z" fill="#7B6FBB" opacity="0.3"/>
+            <rect x="20" y="160" width="160" height="8" rx="2" fill="#7B6FBB" opacity="0.3"/>
+            <text x="100" y="195" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#7B6FBB" opacity="0.7">Máquina de vapor · 1769</text>
+          </svg>
+        </div>
+        <div class="panel-featured-content">
+          <div class="panel-year">1769</div>
+          <h3>La máquina de vapor — James Watt</h3>
+          <div class="panel-body">
+            <p>James Watt no inventó la máquina de vapor —eso lo hizo Thomas Newcomen en 1712— sino que la mejoró radicalmente incorporando el condensador separado y el movimiento rotativo, multiplicando su eficiencia y versatilidad. Esta distinción es importante: Watt fue un ingeniero que aplicó principios científicos de la termodinámica para resolver un problema práctico.</p>
+            <p>El impacto fue transformador: la máquina de vapor mecanizó la producción textil, impulsó la minería, hizo posible el ferrocarril y los barcos a vapor, y concentró la mano de obra en fábricas, reorganizando completamente la sociedad. En pocas décadas, el mundo pasó de una economía agraria a una industrial.</p>
+            <p>Para Sobrevila (2001), este es el ejemplo paradigmático de cómo la ingeniería transforma el conocimiento científico —en este caso, la termodinámica— en soluciones que reconfiguran la economía y la sociedad. Ferrari (2004) lo sitúa como el punto de partida de la aceleración tecnológica que caracteriza a la modernidad.</p>
+          </div>
+          <div class="panel-cite">Sobrevila (2001); Ferrari (2004).</div>
+        </div>
+      </div>
+
+      <!-- Panel: Electromagnetismo -->
+      <div class="panel">
+        <div class="panel-year">1820 — 1831</div>
+        <h3>Electromagnetismo — Ørsted, Ampère y Faraday</h3>
+        <div class="panel-body">
+          <p>Hans Christian Ørsted descubrió en 1820 que una corriente eléctrica genera un campo magnético, revelando por primera vez la conexión entre electricidad y magnetismo. André-Marie Ampère formalizó matemáticamente este vínculo, y Michael Faraday completó el cuadro al descubrir en 1831 la inducción electromagnética: un campo magnético variable genera una corriente eléctrica.</p>
+          <p>Estos descubrimientos fueron la base tecnológica de la segunda revolución industrial. El motor eléctrico, el generador, el transformador y toda la infraestructura eléctrica moderna derivan directamente del trabajo de Faraday. Más tarde, James Clerk Maxwell unificó estos fenómenos en sus ecuaciones, prediciendo la existencia de las ondas electromagnéticas —base de las comunicaciones inalámbricas modernas.</p>
+          <p>Este encadenamiento —descubrimiento científico → formalización matemática → aplicación tecnológica— es el patrón del desarrollo tecnológico moderno que analiza Ferrari (2004).</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+      <!-- Panel: Teléfono y Rayos X -->
+      <div class="panel">
+        <div class="panel-year">1876 · 1895</div>
+        <h3>El teléfono y los Rayos X</h3>
+        <div class="panel-body">
+          <p>Alexander Graham Bell patentó el teléfono en 1876, inaugurando la era de las comunicaciones a distancia en tiempo real. Por primera vez, la voz humana podía transmitirse a través de cables eléctricos, comprimiendo el espacio y transformando las relaciones comerciales, sociales y políticas.</p>
+          <p>En 1895, Wilhelm Röntgen descubrió los rayos X al observar que un tubo de vacío emitía una radiación capaz de atravesar tejidos blandos pero no los huesos. Su aplicación médica fue inmediata: en pocas semanas, hospitales de todo el mundo comenzaron a utilizarlos para el diagnóstico. Marie Curie profundizó estos estudios investigando la radiactividad, abriendo el camino hacia la física nuclear.</p>
+          <p>Ambos hitos ilustran la aceleración tecnológica que describe Ferrari (2004): el ritmo entre descubrimiento y aplicación práctica se acortaba dramáticamente.</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+      <!-- Panel: Vuelo -->
+      <div class="panel" style="grid-column:1/-1">
+        <div class="panel-year">1903</div>
+        <h3>El primer vuelo motorizado — Hermanos Wright</h3>
+        <div class="panel-body">
+          <p>El 17 de diciembre de 1903, en Kitty Hawk, Carolina del Norte, Orville Wright mantuvo en el aire el Flyer I durante 12 segundos y recorrió 36 metros. Era el primer vuelo motorizado, controlado y sostenido de la historia. Lo que comenzó como un sueño milenario se convirtió en realidad gracias a la aplicación sistemática de la mecánica de fluidos, la resistencia de materiales y la ingeniería de motores.</p>
+          <p>En apenas dos décadas, los aviones pasaron de frágiles biplanos de madera y tela a máquinas de guerra y transporte intercontinental. La ingeniería aeronáutica, surgida directamente de la mecánica newtoniana y la termodinámica, transformó el transporte, las comunicaciones y la geopolítica global. Sobrevila (2001) señala este tipo de desarrollo como ejemplo del rol esencial de la ingeniería en la transformación de la ciencia en progreso social concreto.</p>
+        </div>
+        <div class="panel-cite">Sobrevila, M. A. (2001). Ingeniería General. Editorial Alsina.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sala-sep">· · ·</div>
+
+<!-- ══════════════════════════════════════
+     SALA V — ERA DIGITAL
+══════════════════════════════════════ -->
+<section class="sala sala-digital" id="sala-digital">
+  <div class="sala-inner">
+    <div class="sala-header">
+      <div class="sala-num">Sala V</div>
+      <h2>La Era Digital<br>y la aceleración tecnológica</h2>
+      <div class="sala-period">1945 — presente</div>
+      <p class="sala-intro">La segunda mitad del siglo XX y los inicios del XXI han sido testigos de la transformación tecnológica más acelerada de la historia humana. La computadora, Internet y la inteligencia artificial han reconfigurado radicalmente la forma en que la humanidad produce, comunica y organiza el conocimiento, planteando nuevos y complejos desafíos sociales y éticos.</p>
+    </div>
+
+    <div class="paneles paneles-2">
+
+      <!-- Panel destacado: ENIAC -->
+      <div class="panel panel-featured split" style="grid-column:1/-1">
+        <div class="panel-featured-visual">
+          <svg viewBox="0 0 200 200" class="fig" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="160" height="160" rx="4" fill="none" stroke="#C85A3A" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="50" cy="50" r="5" fill="#C85A3A" opacity="0.8"/>
+            <circle cx="100" cy="50" r="5" fill="#C85A3A" opacity="0.8"/>
+            <circle cx="150" cy="50" r="5" fill="#C85A3A" opacity="0.8"/>
+            <circle cx="50" cy="100" r="5" fill="#C85A3A" opacity="0.8"/>
+            <circle cx="100" cy="100" r="8" fill="#C85A3A" opacity="0.9"/>
+            <circle cx="150" cy="100" r="5" fill="#C85A3A" opacity="0.8"/>
+            <circle cx="50" cy="150" r="5" fill="#C85A3A" opacity="0.8"/>
+            <circle cx="100" cy="150" r="5" fill="#C85A3A" opacity="0.8"/>
+            <circle cx="150" cy="150" r="5" fill="#C85A3A" opacity="0.8"/>
+            <line x1="55" y1="50" x2="95" y2="50" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="105" y1="50" x2="145" y2="50" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="50" y1="55" x2="50" y2="95" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="100" y1="55" x2="100" y2="92" stroke="#C85A3A" stroke-width="1.5" opacity="0.7"/>
+            <line x1="150" y1="55" x2="150" y2="95" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="55" y1="100" x2="92" y2="100" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="108" y1="100" x2="145" y2="100" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="50" y1="105" x2="50" y2="145" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="100" y1="108" x2="100" y2="145" stroke="#C85A3A" stroke-width="1.5" opacity="0.7"/>
+            <line x1="150" y1="105" x2="150" y2="145" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="55" y1="150" x2="95" y2="150" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="105" y1="150" x2="145" y2="150" stroke="#C85A3A" stroke-width="1" opacity="0.5"/>
+            <line x1="55" y1="55" x2="92" y2="92" stroke="#C85A3A" stroke-width="0.5" opacity="0.25"/>
+            <line x1="108" y1="108" x2="145" y2="145" stroke="#C85A3A" stroke-width="0.5" opacity="0.25"/>
+          </svg>
+        </div>
+        <div class="panel-featured-content">
+          <div class="panel-year">1945</div>
+          <h3>ENIAC — el nacimiento de la computadora</h3>
+          <div class="panel-body">
+            <p>La ENIAC (Electronic Numerical Integrator and Computer), desarrollada en la Universidad de Pensilvania, fue la primera computadora electrónica de propósito general. Ocupaba 167 m², pesaba 27 toneladas, contenía 18.000 tubos de vacío y consumía 150 kW de electricidad. Podía realizar 5.000 sumas por segundo —una velocidad inimaginable en la época.</p>
+            <p>La ENIAC inauguró la era de la informática y transformó radicalmente la forma de procesar información. En pocas décadas, la evolución de los transistores, los circuitos integrados y los microprocesadores comprimió esa potencia de cálculo en dispositivos cada vez más pequeños y accesibles, siguiendo la Ley de Moore.</p>
+            <p>Ferrari (2004) identifica este hito como el inicio de una nueva revolución tecnológica cuyo ritmo de cambio se aceleraría exponencialmente, modificando todos los ámbitos de la actividad humana y redefiniendo el concepto mismo de desarrollo socioeconómico.</p>
+          </div>
+          <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+        </div>
+      </div>
+
+      <!-- Panel: Sputnik + ARPANET -->
+      <div class="panel">
+        <div class="panel-year">1957 · 1969</div>
+        <h3>Sputnik y ARPANET — hacia el mundo conectado</h3>
+        <div class="panel-body">
+          <p>El lanzamiento del Sputnik soviético en 1957 inauguró la era espacial y desató la carrera tecnológica entre las superpotencias. Este evento impulsó enormes inversiones en electrónica, materiales y telecomunicaciones, generando avances que luego se derramaron hacia la sociedad civil.</p>
+          <p>En respuesta directa al desafío soviético, el Departamento de Defensa de EE.UU. creó en 1969 ARPANET, una red de comunicación descentralizada que pudiera sobrevivir un ataque nuclear. Esta red, que conectaba inicialmente cuatro universidades, era la semilla de Internet.</p>
+          <p>El principio de ARPANET —información distribuida sin punto central de fallo— es el que define la arquitectura de Internet hasta hoy. Ferrari (2004) señala que esta red se convertiría en uno de los mayores motores del desarrollo socioeconómico de finales del siglo XX y comienzos del XXI.</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+      <!-- Panel: WWW -->
+      <div class="panel">
+        <div class="panel-year">1991</div>
+        <h3>World Wide Web — Tim Berners-Lee</h3>
+        <div class="panel-body">
+          <p>En 1991, el físico británico Tim Berners-Lee publicó en el servidor del CERN las primeras páginas de la World Wide Web, un sistema de hipertexto sobre Internet que hacía accesible la red al público general. La Web no es lo mismo que Internet: Internet es la infraestructura de red; la Web es el sistema de páginas enlazadas que corre sobre ella.</p>
+          <p>El impacto fue inmediato y global. En pocos años, la Web transformó el comercio (e-commerce), la educación (e-learning), las comunicaciones (email, redes sociales) y el acceso a la información. Por primera vez en la historia, cualquier persona con conexión podía acceder a una biblioteca virtualmente ilimitada de conocimiento.</p>
+          <p>Esta innovación democratizó el acceso al conocimiento a escala planetaria, ampliando las oportunidades de desarrollo en distintos ámbitos, tal como analiza Ferrari (2004) al vincular el progreso tecnológico con el desarrollo socioeconómico.</p>
+        </div>
+        <div class="panel-cite">Ferrari, J. A. (2004). Ciencia, Tecnología y Desarrollo Socioeconómico. Editorial Universitaria de Misiones.</div>
+      </div>
+
+      <!-- Panel: IA -->
+      <div class="panel" style="grid-column:1/-1">
+        <div class="panel-year">2000s — presente</div>
+        <h3>Inteligencia Artificial y el presente tecnológico</h3>
+        <div class="panel-body">
+          <p>La inteligencia artificial no es un fenómeno nuevo —sus bases teóricas fueron establecidas por Alan Turing en los años 50— pero su impacto masivo es muy reciente. El desarrollo del machine learning primero, y del deep learning después, permitió que las máquinas aprendieran de datos en lugar de seguir reglas programadas. El surgimiento en 2022 de sistemas de IA generativa como ChatGPT, capaces de producir texto, imágenes y código con coherencia humana, marcó un nuevo umbral tecnológico.</p>
+          <p>Las redes sociales (Facebook, 2004; Twitter, 2006; Instagram, 2010) transformaron previamente las relaciones humanas y la esfera pública, creando nuevas formas de comunicación, organización política y difusión de información —y también de desinformación.</p>
+          <p>Este período encarna con máxima intensidad la aceleración tecnológica que describe Ferrari (2004): los cambios se producen más rápido de lo que las instituciones sociales pueden asimilarlos, generando tensiones y desafíos inéditos. Para Sobrevila (2001), estos desarrollos plantean responsabilidades éticas fundamentales para los ingenieros, quienes deben evaluar no solo la viabilidad técnica de sus creaciones sino también su impacto en la sociedad. En este contexto, la formación en responsabilidad social se vuelve inseparable de la formación técnica.</p>
+        </div>
+        <div class="panel-cite">Sobrevila (2001); Ferrari (2004).</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PIE
+══════════════════════════════════════ -->
+<footer class="pie">
+  <h3>Referencias bibliográficas</h3>
+  <p>
+    Sobrevila, M. A. (2001). <em>Ingeniería General.</em> Editorial Alsina.<br>
+    Ferrari, J. A. (2004). <em>Ciencia, Tecnología y Desarrollo Socioeconómico.</em> Editorial Universitaria de Misiones.
+  </p>
+  <a class="back-top" href="#inicio">↑ Volver a la entrada</a>
+</footer>
+
+</body>
+</html>

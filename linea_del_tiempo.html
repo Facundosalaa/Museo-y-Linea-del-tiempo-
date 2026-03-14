@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Línea del Tiempo — Ciencia y Tecnología</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber-light: #FAEEDA; --amber-mid: #BA7517; --amber-dark: #633806;
+    --teal-light: #E1F5EE;  --teal-mid: #0F6E56;  --teal-dark: #085041;
+    --blue-light: #E6F1FB;  --blue-mid: #185FA5;  --blue-dark: #0C447C;
+    --purple-light: #EEEDFE; --purple-mid: #534AB7; --purple-dark: #3C3489;
+    --coral-light: #FAECE7; --coral-mid: #993C1D;  --coral-dark: #712B13;
+    --bg: #FAFAF8;
+    --bg2: #F2F0EA;
+    --text: #1A1A18;
+    --text2: #5A5A55;
+    --text3: #8A8A82;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: #12120F;
+    color: #F0EDE4;
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 80px,
+      rgba(255,255,255,0.015) 80px,
+      rgba(255,255,255,0.015) 81px
+    );
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+  .hero-label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #BA7517; font-weight: 600; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 600; line-height: 1.15;
+    color: #F0EDE4; margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 15px; color: #A09D94; line-height: 1.65;
+    max-width: 600px; margin-bottom: 24px;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 20px;
+    font-size: 12px; color: #6A6A62;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-meta strong { color: #A09D94; }
+
+  /* LAYOUT */
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* FILTERS */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .filter-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 6px 16px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: white; color: var(--text2);
+    cursor: pointer; transition: all 0.18s;
+  }
+  .filter-btn:hover { border-color: var(--text3); color: var(--text); }
+  .filter-btn.active-all  { background: #12120F; color: #F0EDE4; border-color: #12120F; }
+  .filter-btn.active-antigua  { background: var(--amber-light); color: var(--amber-dark); border-color: var(--amber-mid); }
+  .filter-btn.active-media    { background: var(--teal-light);  color: var(--teal-dark);  border-color: var(--teal-mid); }
+  .filter-btn.active-moderna  { background: var(--blue-light);  color: var(--blue-dark);  border-color: var(--blue-mid); }
+  .filter-btn.active-industrial { background: var(--purple-light); color: var(--purple-dark); border-color: var(--purple-mid); }
+  .filter-btn.active-digital  { background: var(--coral-light); color: var(--coral-dark); border-color: var(--coral-mid); }
+
+  /* SECTION HEADERS */
+  .era-header {
+    display: flex; align-items: center; gap: 12px;
+    margin: 40px 0 20px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .era-header .era-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .era-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 400; color: var(--text);
+  }
+  .era-header .era-range {
+    font-size: 12px; color: var(--text3); margin-left: auto;
+    font-weight: 400; letter-spacing: 0.05em;
+  }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 4px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+
+  /* EVENT */
+  .event { position: relative; margin-bottom: 14px; }
+  .event.hidden { display: none; }
+  .event-dot {
+    position: absolute; left: -29px; top: 18px;
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 2px solid var(--bg); z-index: 1;
+    transition: transform 0.15s;
+  }
+  .event:hover .event-dot { transform: scale(1.25); }
+
+  .event-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.18s, border-color 0.18s;
+    cursor: pointer;
+  }
+  .event-card:hover { border-color: rgba(0,0,0,0.2); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+  .event-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 16px; flex-wrap: wrap;
+  }
+  .event-year {
+    font-size: 12px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    min-width: 72px;
+  }
+  .event-title {
+    font-size: 14px; font-weight: 500; color: var(--text);
+    flex: 1; line-height: 1.3;
+  }
+  .era-badge {
+    font-size: 11px; padding: 3px 9px; border-radius: 12px;
+    font-weight: 500; white-space: nowrap;
+  }
+  .chevron {
+    font-size: 11px; color: var(--text3);
+    transition: transform 0.2s; margin-left: 4px;
+    flex-shrink: 0;
+  }
+  .chevron.open { transform: rotate(90deg); }
+
+  .event-detail {
+    font-size: 13px; line-height: 1.65; color: var(--text2);
+    padding: 0 16px 14px 16px;
+    display: none;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    animation: fadeIn 0.18s ease;
+  }
+  .event-detail.open { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Era color assignments */
+  .era-antigua .event-dot  { background: var(--amber-mid); }
+  .era-antigua .event-year { color: var(--amber-mid); }
+  .era-antigua .era-badge  { background: var(--amber-light); color: var(--amber-dark); }
+  .era-antigua .event-detail { border-top-color: var(--amber-light); }
+
+  .era-media .event-dot  { background: var(--teal-mid); }
+  .era-media .event-year { color: var(--teal-mid); }
+  .era-media .era-badge  { background: var(--teal-light); color: var(--teal-dark); }
+  .era-media .event-detail { border-top-color: var(--teal-light); }
+
+  .era-moderna .event-dot  { background: var(--blue-mid); }
+  .era-moderna .event-year { color: var(--blue-mid); }
+  .era-moderna .era-badge  { background: var(--blue-light); color: var(--blue-dark); }
+  .era-moderna .event-detail { border-top-color: var(--blue-light); }
+
+  .era-industrial .event-dot  { background: var(--purple-mid); }
+  .era-industrial .event-year { color: var(--purple-mid); }
+  .era-industrial .era-badge  { background: var(--purple-light); color: var(--purple-dark); }
+  .era-industrial .event-detail { border-top-color: var(--purple-light); }
+
+  .era-digital .event-dot  { background: var(--coral-mid); }
+  .era-digital .event-year { color: var(--coral-mid); }
+  .era-digital .era-badge  { background: var(--coral-light); color: var(--coral-dark); }
+  .era-digital .event-detail { border-top-color: var(--coral-light); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center; padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text3); line-height: 1.7;
+    background: var(--bg2);
+  }
+  .footer strong { color: var(--text2); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .page { padding: 28px 16px 60px; }
+    .event-header { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Universidad de la Cuenca del Plata · Facultad de Ingeniería y Tecnología</div>
+    <h1>Evolución de la Ciencia<br>y la Tecnología</h1>
+    <p>Línea del tiempo interactiva que recorre los principales hitos científicos y tecnológicos desde la Antigüedad hasta la actualidad, en el marco del Eje Temático N°1 de la cátedra Tecnología, Ciencia y Responsabilidad Social.</p>
+    <div class="hero-meta">
+      <span><strong>Cátedra:</strong> Tecnología, Ciencia y Responsabilidad Social</span>
+      <span><strong>Carrera:</strong> Ingeniería en Sistemas de Información</span>
+      <span><strong>Año:</strong> Cuarto · 2025</span>
+      <span><strong>Profesora:</strong> Lic. Vanesa Romero</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active-all" data-era="all" onclick="filterEra('all', this)">Todos los períodos</button>
+    <button class="filter-btn" data-era="antigua" onclick="filterEra('antigua', this)">Antigüedad</button>
+    <button class="filter-btn" data-era="media" onclick="filterEra('media', this)">Edad Media</button>
+    <button class="filter-btn" data-era="moderna" onclick="filterEra('moderna', this)">Era Moderna</button>
+    <button class="filter-btn" data-era="industrial" onclick="filterEra('industrial', this)">Revolución Industrial</button>
+    <button class="filter-btn" data-era="digital" onclick="filterEra('digital', this)">Era Digital</button>
+  </div>
+
+  <div id="timeline-root"></div>
+
+</div>
+
+<div class="footer">
+  <strong>Referencias bibliográficas</strong><br>
+  Sobrevila, M. A. (2001). <em>Ingeniería General.</em> Editorial Alsina.<br>
+  Ferrari, J. A. (2004). <em>Ciencia, Tecnología y Desarrollo Socioeconómico.</em> Editorial Universitaria de Misiones.
+</div>
+
+<script>
+const eras = [
+  { id: "antigua",    label: "Antigüedad",          range: "3500 a.C. — 500 a.C.", dot: "#BA7517" },
+  { id: "media",      label: "Edad Media",           range: "105 d.C. — 1440",      dot: "#0F6E56" },
+  { id: "moderna",    label: "Era Moderna",          range: "1543 — 1700",           dot: "#185FA5" },
+  { id: "industrial", label: "Revolución Industrial",range: "1769 — 1910",           dot: "#534AB7" },
+  { id: "digital",    label: "Era Digital",          range: "1945 — hoy",            dot: "#993C1D" },
+];
+
+const events = [
+  { year: "~3500 a.C.", era: "antigua", badge: "Antigüedad", title: "Invención de la rueda",
+    detail: "Desarrollada en Mesopotamia, la rueda fue uno de los primeros avances tecnológicos que transformó el transporte y la producción. Permitió la creación de carros, alfarería y mecanismos de transmisión de movimiento, sentando bases para la ingeniería mecánica futura (Sobrevila, 2001)." },
+  { year: "~3000 a.C.", era: "antigua", badge: "Antigüedad", title: "Escritura cuneiforme y jeroglíficos",
+    detail: "Los sumerios y egipcios desarrollaron sistemas de escritura que permitieron registrar conocimiento, acuerdos y observaciones. Esta tecnología comunicacional fue fundamental para la transmisión del saber científico entre generaciones." },
+  { year: "~600 a.C.", era: "antigua", badge: "Antigüedad", title: "Filosofía natural griega",
+    detail: "Los filósofos presocráticos como Tales, Pitágoras y Heráclito comenzaron a explicar el mundo a través de la razón y la observación, sentando las bases del pensamiento científico occidental. Se separó por primera vez el conocimiento natural de la explicación mítica (Ferrari, 2004)." },
+  { year: "~300 a.C.", era: "antigua", badge: "Antigüedad", title: "Biblioteca de Alejandría y geometría de Euclides",
+    detail: "La Biblioteca de Alejandría fue el primer gran centro de investigación de la humanidad. Euclides sistematizó la geometría en los Elementos, obra de referencia matemática por más de dos milenios. Representó la institucionalización del conocimiento científico." },
+  { year: "~250 a.C.", era: "antigua", badge: "Antigüedad", title: "Arquímedes y la mecánica",
+    detail: "Arquímedes desarrolló principios de la palanca, la polea y la hidrostática. Su principio de flotabilidad es un ejemplo temprano de ciencia aplicada a la tecnología. Según Sobrevila (2001), este tipo de avance ilustra cómo el conocimiento científico se traduce en soluciones concretas." },
+  { year: "~105 d.C.", era: "media", badge: "Edad Media", title: "Invención del papel (China)",
+    detail: "Cai Lun perfeccionó el proceso de fabricación del papel durante la dinastía Han. Esta tecnología facilitó la reproducción y distribución del conocimiento, siendo un antecedente directo de la revolución informacional moderna (Ferrari, 2004)." },
+  { year: "~830 d.C.", era: "media", badge: "Edad Media", title: "Casa de la Sabiduría de Bagdad",
+    detail: "El califato abasí creó en Bagdad un centro de traducción y ciencia que preservó y enriqueció el conocimiento griego, persa e indio. Matemáticos como Al-Juarismi sentaron las bases del álgebra, disciplina esencial para la computación moderna." },
+  { year: "1440", era: "media", badge: "Edad Media", title: "Imprenta de Gutenberg",
+    detail: "La invención de la imprenta de tipos móviles por Johannes Gutenberg permitió la reproducción masiva de libros. Este avance democratizó el acceso al conocimiento y aceleró la difusión de las ideas científicas, impulsando la Revolución Científica (Ferrari, 2004)." },
+  { year: "1543", era: "moderna", badge: "Era Moderna", title: "Revolución heliocéntrica — Copérnico",
+    detail: "Nicolás Copérnico publicó su modelo heliocéntrico del sistema solar, desafiando siglos de dogma ptolemaico. Este hito marcó el inicio de la Revolución Científica y demostró que la razón y la observación podían superar las creencias establecidas (Sobrevila, 2001)." },
+  { year: "1609", era: "moderna", badge: "Era Moderna", title: "Telescopio y astronomía moderna — Galileo",
+    detail: "Galileo Galilei perfeccionó el telescopio y lo utilizó para confirmar el heliocentrismo, observando las lunas de Júpiter y las fases de Venus. También sentó las bases de la mecánica clásica con sus experimentos sobre el movimiento." },
+  { year: "1687", era: "moderna", badge: "Era Moderna", title: "Principia Mathematica — Newton",
+    detail: "Isaac Newton publicó sus Principios Matemáticos de Filosofía Natural, estableciendo las leyes del movimiento y la gravitación universal. Esta obra unificó la mecánica terrestre y celeste, representando el modelo de ciencia basada en matemáticas y experimentación que guiaría el desarrollo tecnológico posterior (Ferrari, 2004)." },
+  { year: "1769", era: "industrial", badge: "Rev. Industrial", title: "Máquina de vapor — James Watt",
+    detail: "La mejora de la máquina de vapor por James Watt permitió la mecanización de la producción industrial. Según Sobrevila (2001), este es uno de los ejemplos paradigmáticos de cómo la ingeniería traduce el conocimiento científico —en este caso, la termodinámica— en soluciones que transforman la economía y la sociedad." },
+  { year: "1820", era: "industrial", badge: "Rev. Industrial", title: "Electromagnetismo — Ørsted y Faraday",
+    detail: "Hans Christian Ørsted descubrió la relación entre electricidad y magnetismo, y Michael Faraday desarrolló el principio del motor eléctrico y la inducción electromagnética. Estos descubrimientos fueron la base tecnológica de la segunda revolución industrial." },
+  { year: "1876", era: "industrial", badge: "Rev. Industrial", title: "Teléfono — Alexander Graham Bell",
+    detail: "La invención del teléfono representó una revolución en las comunicaciones humanas. Este desarrollo ilustra la aceleración tecnológica que describe Ferrari (2004): en poco tiempo, la tecnología de la información comenzó a transformar las relaciones sociales y económicas a escala global." },
+  { year: "1895", era: "industrial", badge: "Rev. Industrial", title: "Rayos X y radiactividad — Röntgen y Curie",
+    detail: "Wilhelm Röntgen descubrió los rayos X en 1895 y Marie Curie investigó la radiactividad. Estos hallazgos transformaron la medicina y abrieron el camino hacia la física nuclear, demostrando cómo el avance científico genera nuevas tecnologías con impacto social directo." },
+  { year: "1903", era: "industrial", badge: "Rev. Industrial", title: "Vuelo motorizado — Hermanos Wright",
+    detail: "El primer vuelo motorizado exitoso de los hermanos Wright marcó el inicio de la aviación moderna. La ingeniería aeronáutica, surgida de la mecánica y la termodinámica, transformó el transporte y las comunicaciones a escala global (Sobrevila, 2001)." },
+  { year: "1945", era: "digital", badge: "Era Digital", title: "Computadora electrónica — ENIAC",
+    detail: "La ENIAC fue la primera computadora electrónica de propósito general. Este hito inauguró la era de la informática y transformó radicalmente la forma de procesar información, iniciando una nueva revolución tecnológica cuyo ritmo de cambio se aceleró exponencialmente (Ferrari, 2004)." },
+  { year: "1957", era: "digital", badge: "Era Digital", title: "Sputnik y era espacial",
+    detail: "El lanzamiento del Sputnik por la URSS marcó el inicio de la era espacial. La carrera espacial impulsó enormes avances en electrónica, materiales y telecomunicaciones, demostrando el vínculo entre ciencia, tecnología y desarrollo socioeconómico." },
+  { year: "1969", era: "digital", badge: "Era Digital", title: "ARPANET — origen de Internet",
+    detail: "El Departamento de Defensa de EE.UU. creó ARPANET, la red precursora de Internet. Esta red sentó las bases de una revolución en las comunicaciones globales que Ferrari (2004) identifica como uno de los mayores impulsores del desarrollo socioeconómico contemporáneo." },
+  { year: "1991", era: "digital", badge: "Era Digital", title: "World Wide Web — Tim Berners-Lee",
+    detail: "Tim Berners-Lee creó la World Wide Web, haciendo accesible Internet al público general. Esta innovación democratizó el acceso a la información y transformó la educación, el comercio y la cultura a escala global (Ferrari, 2004)." },
+  { year: "2000s", era: "digital", badge: "Era Digital", title: "Redes sociales e inteligencia artificial",
+    detail: "La masificación de redes sociales y el avance del machine learning representan la fase de mayor aceleración tecnológica. Según Ferrari (2004), estos cambios modifican la organización social, económica y política de las sociedades modernas." },
+  { year: "2022 — hoy", era: "digital", badge: "Era Digital", title: "Inteligencia artificial generativa",
+    detail: "El surgimiento de sistemas de IA generativa representa el hito más reciente de la aceleración tecnológica. Estos sistemas plantean nuevos desafíos éticos y de responsabilidad social para los profesionales de la ingeniería en sistemas (Sobrevila, 2001; Ferrari, 2004)." },
+];
+
+let currentEra = 'all';
+
+function renderAll() {
+  const root = document.getElementById('timeline-root');
+  root.innerHTML = '';
+  eras.forEach(era => {
+    const eraEvents = events.filter(e => e.era === era.id);
+    const eraVisible = currentEra === 'all' || currentEra === era.id;
+    if (!eraVisible) return;
+
+    const section = document.createElement('div');
+    section.className = 'era-section';
+    section.innerHTML = `
+      <div class="era-header">
+        <div class="era-dot" style="background:${era.dot}"></div>
+        <h2>${era.label}</h2>
+        <span class="era-range">${era.range}</span>
+      </div>
+      <div class="timeline" id="tl-${era.id}"></div>
+    `;
+    root.appendChild(section);
+
+    const tl = section.querySelector(`#tl-${era.id}`);
+    eraEvents.forEach((ev, i) => {
+      const id = `${era.id}-${i}`;
+      const div = document.createElement('div');
+      div.className = `event era-${ev.era}`;
+      div.innerHTML = `
+        <div class="event-dot"></div>
+        <div class="event-card" onclick="toggle('${id}')">
+          <div class="event-header">
+            <span class="event-year">${ev.year}</span>
+            <span class="era-badge">${ev.badge}</span>
+            <span class="event-title">${ev.title}</span>
+            <span class="chevron" id="ch-${id}">▶</span>
+          </div>
+          <div class="event-detail" id="det-${id}">${ev.detail}</div>
+        </div>`;
+      tl.appendChild(div);
+    });
+  });
+}
+
+function toggle(id) {
+  const det = document.getElementById('det-'+id);
+  const ch  = document.getElementById('ch-'+id);
+  const isOpen = det.classList.contains('open');
+  det.classList.toggle('open', !isOpen);
+  ch.classList.toggle('open', !isOpen);
+}
+
+function filterEra(era, btn) {
+  currentEra = era;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.className = 'filter-btn';
+  });
+  if (btn) btn.classList.add('active-' + era);
+  renderAll();
+}
+
+renderAll();
+</script>
+</body>
+</html>
